@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="NEXORA: diseño y desarrollo de sitios web modernos, profesionales y personalizados. Cuéntanos tu proyecto.">
+<meta property="og:title" content="NEXORA | Desarrollo web">
+<meta property="og:description" content="Convertimos tus ideas en sitios web.">
+<title>NEXORA — Desarrollo web</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#ffffff;
+  --surface:#f7f8fa;
+  --text:#15171c;
+  --muted:#777d89;
+  --line:#e9ebef;
+  --accent:#315efb;
+  --dark:#111827;
+  --radius:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+
+.container{
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1.5px;
+}
+
+.logo span{color:var(--accent)}
+
+.navlinks{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  font-size:14px;
+  color:#555b66;
+}
+
+.navlinks a:hover{color:var(--accent)}
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:13px 21px;
+  border-radius:10px;
+  border:1px solid transparent;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  transition:.2s;
+}
+
+.btn-primary{
+  background:var(--accent);
+  color:white;
+}
+
+.btn-primary:hover{
+  background:#2049dc;
+  transform:translateY(-2px);
+}
+
+.btn-outline{
+  border-color:var(--line);
+  background:white;
+}
+
+.btn-outline:hover{border-color:#aaa}
+
+.hero{
+  padding:105px 0 100px;
+  text-align:center;
+  background:
+  radial-gradient(ellipse at 50% 0%,#edf1ff 0%,transparent 65%);
+}
+
+.eyebrow{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  color:var(--accent);
+  background:#edf1ff;
+  padding:8px 14px;
+  border-radius:30px;
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-size:clamp(43px,8vw,76px);
+  letter-spacing:-4px;
+  line-height:1.08;
+  max-width:850px;
+  margin:0 auto 22px;
+}
+
+.hero h1 span{color:var(--accent)}
+
+.hero p{
+  color:var(--muted);
+  font-size:17px;
+  max-width:590px;
+  margin:0 auto 30px;
+}
+
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.trust{
+  padding:25px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+section{padding:90px 0}
+
+.section-head{
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 45px;
+}
+
+.section-head small{
+  color:var(--accent);
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.section-head h2{
+  font-size:clamp(30px,5vw,43px);
+  letter-spacing:-1.7px;
+  line-height:1.2;
+  margin:12px 0;
+}
+
+.section-head p{color:var(--muted)}
+
+.services{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px;
+  background:white;
+  transition:.25s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 40px rgba(0,0,0,.05);
+  border-color:#d3dafa;
+}
+
+.card-icon{
+  width:48px;
+  height:48px;
+  background:#edf1ff;
+  color:var(--accent);
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  margin-bottom:22px;
+}
+
+.card h3{font-size:18px;margin-bottom:9px}
+.card p{font-size:14px;color:var(--muted)}
+
+.card .more{
+  display:inline-block;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:700;
+  margin-top:20px;
+}
+
+.process{
+  background:var(--surface);
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.step{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:24px;
+}
+
+.step-number{
+  color:var(--accent);
+  font-size:13px;
+  font-weight:800;
+}
+
+.step h3{font-size:16px;margin:12px 0 7px}
+.step p{font-size:13px;color:var(--muted)}
+
+.portfolio{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.project{
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:17px;
+}
+
+.project-preview{
+  height:190px;
+  padding:20px;
+  background:#f0f2f7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.mockup{
+  width:90%;
+  height:145px;
+  background:white;
+  border-radius:10px;
+  padding:15px;
+  box-shadow:0 10px 30px #00000012;
+}
+
+.mock-line{
+  height:7px;
+  width:45%;
+  border-radius:10px;
+  background:#dce2f2;
+  margin:8px 0;
+}
+
+.mock-block{
+  height:65px;
+  border-radius:7px;
+  background:linear-gradient(120deg,#dce5ff,#edf0f9);
+  margin-top:12px;
+}
+
+.project-info{padding:20px}
+.project-info h3{font-size:17px}
+.project-info p{font-size:13px;color:var(--muted)}
+
+.demo-label{
+  display:inline-block;
+  font-size:10px;
+  color:#7b5a00;
+  background:#fff2ce;
+  padding:4px 8px;
+  border-radius:5px;
+  margin-top:8px;
+  font-weight:700;
+}
+
+.cta{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  border-radius:24px;
+  padding:65px 25px;
+}
+
+.cta h2{
+  font-size:clamp(30px,5vw,43px);
+  letter-spacing:-1.5px;
+  margin-bottom:12px;
+}
+
+.cta p{
+  color:#aab2c1;
+  max-width:520px;
+  margin:0 auto 25px;
+}
+
+.form-section{background:var(--surface)}
+
+.form-layout{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:55px;
+  align-items:start;
+}
+
+.form-intro h2{
+  font-size:39px;
+  letter-spacing:-1.5px;
+  line-height:1.2;
+  margin:12px 0;
+}
+
+.form-intro p{color:var(--muted);font-size:14px}
+
+.contact-detail{
+  margin-top:30px;
+  padding:18px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+}
+
+.contact-detail small{color:var(--muted)}
+
+form{
+  background:white;
+  border:1px solid var(--line);
+  padding:30px;
+  border-radius:20px;
+}
+
+.field{margin-bottom:19px}
+
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.field input,.field textarea,.field select{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  outline:none;
+  background:white;
+  color:var(--text);
+  font-size:14px;
+}
+
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #315efb13;
+}
+
+.field textarea{
+  resize:vertical;
+  min-height:125px;
+}
+
+.file-area{
+  border:1px dashed #cbd1df;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  background:#fafbff;
+}
+
+.file-area p{font-size:12px;color:var(--muted)}
+
+.file-area input{margin-top:12px;max-width:100%}
+
+#fileList{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.submit{
+  width:100%;
+  margin-top:8px;
+}
+
+.notice{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:13px;
+  text-align:center;
+}
+
+.faq-list{
+  max-width:760px;
+  margin:auto;
+}
+
+details{
+  border-bottom:1px solid var(--line);
+  padding:19px 0;
+}
+
+summary{
+  cursor:pointer;
+  font-weight:700;
+  font-size:15px;
+}
+
+details p{
+  font-size:14px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:35px 0;
+}
+
+.footer-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-content p{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.footer-links{
+  display:flex;
+  gap:20px;
+  font-size:13px;
+}
+
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:55px;
+  height:55px;
+  background:#20bd69;
+  color:white;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:25px;
+  box-shadow:0 6px 20px #0002;
+  z-index:10;
+}
+
+.whatsapp:hover{transform:scale(1.07)}
+
+@media(max-width:800px){
+  .navlinks{gap:13px;font-size:12px}
+  .navlinks .btn{padding:10px}
+  .services,.portfolio{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .form-layout{grid-template-columns:1fr;gap:25px}
+  section{padding:70px 0}
+}
+
+@media(max-width:520px){
+  .nav{height:65px}
+  .logo{font-size:22px}
+  .navlinks a:not(.btn){display:none}
+  .hero{padding:75px 0}
+  .hero h1{letter-spacing:-2px}
+  .hero p{font-size:15px}
+  .services,.portfolio,.steps{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  form{padding:20px}
+  .footer-content{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">NEXORA<span>.</span></a>
+
+    <nav class="navlinks">
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#solicitar" class="btn btn-primary">Solicitar proyecto ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">DISEÑO · TECNOLOGÍA · INNOVACIÓN</span>
+
+    <h1>Tu idea merece estar en <span>internet.</span></h1>
+
+    <p>
+      Creamos sitios web modernos, atractivos y funcionales
+      para personas, emprendimientos y empresas.
+      Tú tienes la idea. Nosotros la hacemos realidad.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#solicitar" class="btn btn-primary">Comenzar un proyecto ↗</a>
+      <a href="#servicios" class="btn btn-outline">Conocer servicios</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  *Versión de prueba*
+</div>
+
+<section id="servicios">
+  <div class="container">
+    <div class="section-head">
+      <small>LO QUE HACEMOS</small>
+      <h2>Soluciones digitales para tus ideas.</h2>
+      <p>Desarrollamos experiencias web adaptadas a las necesidades de cada proyecto.</p>
+    </div>
+
+    <div class="services">
+
+      <article class="card">
+        <div class="card-icon">⌘</div>
+        <h3>Sitios empresariales</h3>
+        <p>Presenta tu negocio, tus servicios y tus medios de contacto con una página profesional.</p>
+        <a href="#solicitar" class="more">Solicitar servicio ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">◈</div>
+        <h3>Landing pages</h3>
+        <p>Páginas enfocadas en presentar productos, campañas, proyectos y promociones.</p>
+        <a href="#solicitar" class="more">Solicitar servicio ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">▤</div>
+        <h3>Portafolios personales</h3>
+        <p>Comparte tus trabajos, habilidades, experiencia y proyectos en un solo lugar.</p>
+        <a href="#solicitar" class="more">Solicitar servicio ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">▦</div>
+        <h3>Catálogos digitales</h3>
+        <p>Muestra tus productos, fotografías, descripciones y precios de forma organizada.</p>
+        <a href="#solicitar" class="more">Solicitar servicio ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">✧</div>
+        <h3>Diseños personalizados</h3>
+        <p>Experiencias web creadas alrededor de tu idea y tus necesidades específicas.</p>
+        <a href="#solicitar" class="more">Solicitar servicio ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">↻</div>
+        <h3>Mantenimiento web</h3>
+        <p>Actualizaciones, correcciones y mejoras para sitios web existentes.</p>
+        <a href="#solicitar" class="more">Solicitar servicio ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="process" id="proceso">
+  <div class="container">
+    <div class="section-head">
+      <small>NUESTRO MÉTODO</small>
+      <h2>De una idea a una página web.</h2>
+      <p>Un proceso sencillo y transparente para desarrollar tu proyecto.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <span class="step-number">01 / SOLICITUD</span>
+        <h3>Cuéntanos tu idea</h3>
+        <p>Describe qué necesitas y comparte tus referencias.</p>
+      </article>
+
+      <article class="step">
+        <span class="step-number">02 / PROPUESTA</span>
+        <h3>Diseñamos el plan</h3>
+        <p>Revisamos tu solicitud y acordamos alcance, precio y tiempos.</p>
+      </article>
+
+      <article class="step">
+        <span class="step-number">03 / DESARROLLO</span>
+        <h3>Construimos tu web</h3>
+        <p>Trabajamos en el diseño y las funciones acordadas.</p>
+      </article>
+
+      <article class="step">
+        <span class="step-number">04 / ENTREGA</span>
+        <h3>Publicamos tu sitio</h3>
+        <p>Revisamos el resultado y coordinamos su publicación.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="portafolio">
+  <div class="container">
+    <div class="section-head">
+      <small>PORTAFOLIO</small>
+      <h2>Diseño con intención.</h2>
+      <p>Ejemplos conceptuales de estilos que podemos desarrollar.</p>
+    </div>
+
+    <div class="portfolio">
+
+      <article class="project">
+        <div class="project-preview">
+          <div class="mockup">
+            <div class="mock-line"></div>
+            <div class="mock-line" style="width:70%"></div>
+            <div class="mock-block"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Business Concept</h3>
+          <p>Diseño empresarial minimalista.</p>
+          <span class="demo-label">PROYECTO DEMOSTRATIVO</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-preview" style="background:#e8e9f4">
+          <div class="mockup" style="background:#242b43">
+            <div class="mock-line" style="background:#8797c4"></div>
+            <div class="mock-block" style="background:linear-gradient(120deg,#697eae,#b4bddd)"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Creative Studio</h3>
+          <p>Concepto para un estudio creativo.</p>
+          <span class="demo-label">PROYECTO DEMOSTRATIVO</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-preview" style="background:#e8f0ed">
+          <div class="mockup">
+            <div class="mock-line" style="background:#9ac6ae"></div>
+            <div class="mock-block" style="background:linear-gradient(120deg,#c2e0d1,#e4f1e9)"></div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Digital Store</h3>
+          <p>Concepto de catálogo comercial.</p>
+          <span class="demo-label">PROYECTO DEMOSTRATIVO</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>Tu próximo proyecto comienza aquí.</h2>
+      <p>Cuéntanos qué tienes en mente. Analizaremos tu idea y nos pondremos en contacto contigo.</p>
+      <a href="#solicitar" class="btn btn-primary">Solicitar mi página web ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="solicitar">
+  <div class="container form-layout">
+
+    <div class="form-intro">
+      <small style="color:var(--accent);font-weight:700">INICIEMOS ALGO NUEVO</small>
+      <h2>Cuéntanos sobre tu proyecto.</h2>
+      <p>
+        Completa el formulario con la información de tu idea.
+        Revisaremos los detalles para preparar una propuesta.
+      </p>
+
+      <div class="contact-detail">
+        <small>CONTACTO DIRECTO</small>
+        <h3 style="margin-top:5px">Hablemos de tu idea.</h3>
+        <p style="font-size:13px;color:var(--muted)">
+          También puedes contactarnos directamente por WhatsApp.
+        </p>
+        <a href="#" id="directContact" class="more">Contactar por WhatsApp ↗</a>
+      </div>
+    </div>
+
+    <form id="projectForm">
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Nombre *</label>
+          <input id="name" required maxlength="80" placeholder="Tu nombre">
+        </div>
+
+        <div class="field">
+          <label for="clientPhone">Tu teléfono</label>
+          <input id="clientPhone" type="tel" maxlength="25" placeholder="Tu número de contacto">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" maxlength="120" placeholder="correo@ejemplo.com">
+      </div>
+
+      <div class="field">
+        <label for="type">¿Qué tipo de sitio necesitas? *</label>
+        <select id="type" required>
+          <option value="">Selecciona una opción</option>
+          <option>Sitio empresarial</option>
+          <option>Landing page</option>
+          <option>Portafolio personal</option>
+          <option>Catálogo digital</option>
+          <option>Tienda virtual</option>
+          <option>Sitio personalizado</option>
+          <option>Mantenimiento web</option>
+          <option>Otro proyecto</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="description">Describe tu proyecto *</label>
+        <textarea id="description" required maxlength="2500"
+          placeholder="¿De qué tratará tu página? ¿Qué funciones necesitas? ¿Qué secciones debería tener?"></textarea>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="budget">Presupuesto aproximado</label>
+          <select id="budget">
+            <option value="Por definir">Por definir</option>
+            <option>Menos de $500 MXN</option>
+            <option>$500 - $1,000 MXN</option>
+            <option>$1,000 - $3,000 MXN</option>
+            <option>$3,000 - $5,000 MXN</option>
+            <option>Más de $5,000 MXN</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="deadline">Fecha deseada</label>
+          <input id="deadline" type="date">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Imágenes y referencias</label>
+        <div class="file-area">
+          <strong>Adjunta tus referencias</strong>
+          <p>Selecciona imágenes de inspiración, logotipos o ejemplos (no es necesario).</p>
+          <input type="file" id="files" accept="image/*" multiple>
+          <div id="fileList"></div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary submit">
+        Enviar solicitud por WhatsApp ↗
+      </button>
+
+      <p class="notice">
+        Al continuar, se abrirá WhatsApp con los detalles escritos.
+        Las imágenes seleccionadas deberán adjuntarse manualmente en el chat.
+      </p>
+
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <small>PREGUNTAS FRECUENTES</small>
+      <h2>Resolvemos tus dudas.</h2>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>¿Cómo puedo contratar un sitio web?</summary>
+        <p>Completa el formulario y envía tu solicitud. Revisaremos tu proyecto y conversaremos contigo para acordar los detalles.</p>
+      </details>
+
+      <details>
+        <summary>¿Cuánto cuesta una página web?</summary>
+        <p>El costo depende de las funciones, el diseño, las secciones y la complejidad de cada proyecto. Preparamos presupuestos personalizados.</p>
+      </details>
+
+      <details>
+        <summary>¿Puedo solicitar un diseño personalizado?</summary>
+        <p>Sí. Puedes compartir referencias visuales y explicar cómo imaginas tu sitio.</p>
+      </details>
+
+      <details>
+        <summary>¿Dónde se publicará mi página?</summary>
+        <p>Podemos coordinar su publicación en GitHub Pages u otro servicio adecuado según las necesidades del proyecto.</p>
+      </details>
+
+      <details>
+        <summary>¿Puedo pedir modificaciones?</summary>
+        <p>Sí. Las modificaciones incluidas y las adicionales se definirán antes de comenzar el desarrollo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      <a href="#" class="logo">NEXORA<span>.</span></a>
+      <p>© <span id="year"></span> NEXORA. Todos los derechos reservados.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#solicitar">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<a href="#" id="whatsappButton" class="whatsapp" aria-label="Contactar por WhatsApp">✆</a>
+
+<script>
+// ====================================
+// CONFIGURACIÓN DE NEXORA
+// ====================================
+
+// Sustituye este número por el número de
+// WhatsApp de contacto, con código de país.
+// México: 52 + número de 10 dígitos.
+
+const WHATSAPP_NUMBER = "523328118998";
+
+const contactMessage =
+  "Hola, quiero información sobre los servicios de NEXORA.";
+
+function openWhatsApp(message){
+  if(!/^52\d{10}$/.test(WHATSAPP_NUMBER)){
+    alert("NEXORA todavía está configurando su número de contacto. Inténtalo más tarde.");
+    return;
+  }
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
+// Contactos directos
+document.getElementById("whatsappButton").onclick = function(e){
+  e.preventDefault();
+  openWhatsApp(contactMessage);
+};
+
+document.getElementById("directContact").onclick = function(e){
+  e.preventDefault();
+  openWhatsApp(contactMessage);
+};
+
+// Previsualización de archivos seleccionados
+const filesInput = document.getElementById("files");
+const fileList = document.getElementById("fileList");
+
+filesInput.addEventListener("change",()=>{
+  const files = Array.from(filesInput.files);
+
+  fileList.textContent = "";
+
+  if(files.length > 8){
+    alert("Puedes seleccionar hasta 8 imágenes.");
+    filesInput.value = "";
+    return;
+  }
+
+  let total = 0;
+
+  files.forEach(file=>{
+    total += file.size;
+  });
+
+  if(total > 15 * 1024 * 1024){
+    alert("El total de imágenes no debe superar 15 MB.");
+    filesInput.value = "";
+    return;
+  }
+
+  if(files.length){
+    fileList.textContent =
+      files.length + " archivo(s) seleccionado(s): " +
+      files.map(f=>f.name).join(", ");
+  }
+});
+
+// Envío del formulario
+document.getElementById("projectForm")
+.addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("clientPhone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const type = document.getElementById("type").value;
+  const description = document.getElementById("description").value.trim();
+  const budget = document.getElementById("budget").value;
+  const deadline = document.getElementById("deadline").value;
+  const files = Array.from(filesInput.files);
+
+  if(!name || !type || !description){
+    alert("Completa los campos obligatorios.");
+    return;
+  }
+
+  if(files.length > 8 ||
+     files.some(f=>!f.type.startsWith("image/")) ||
+     files.reduce((sum,f)=>sum+f.size,0)>15*1024*1024){
+    alert("Revisa las imágenes seleccionadas.");
+    return;
+  }
+
+  const message = `
+¡Hola NEXORA! Quiero solicitar un proyecto web.
+
+NUEVA SOLICITUD
+-----------------------
+
+Nombre: ${name}
+Teléfono: ${phone || "No proporcionado"}
+Correo: ${email || "No proporcionado"}
+
+TIPO DE PROYECTO:
+${type}
+
+DESCRIPCIÓN:
+${description}
+
+PRESUPUESTO:
+${budget}
+
+FECHA DESEADA:
+${deadline || "Por definir"}
+
+IMÁGENES DE REFERENCIA:
+${files.length ? files.map(f=>f.name).join(", ") : "No adjuntadas"}
+
+-----------------------
+Enviado desde el sitio web de NEXORA.
+  `.trim();
+
+  openWhatsApp(message);
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
